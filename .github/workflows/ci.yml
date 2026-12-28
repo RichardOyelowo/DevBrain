@@ -2,35 +2,74 @@ name: CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
 
+env:
+  SECRET_KEY: ci-only-secret
+  EMAIL: test@example.com
+  EMAIL_PASSWORD: test
+  MAIL_SERVER: localhost
+  FLASK_ENV: development
+
 jobs:
-  tests:
+  tests-sqlite:
+    name: tests (sqlite, fast)
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-          cache: "pip"
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run tests
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
         env:
-          SECRET_KEY: "test"
           DATABASE_URL: "sqlite:///:memory:"
-          EMAIL: "test@example.com"
-          EMAIL_PASSWORD: "test"
-          MAIL_SERVER: "localhost"
-          FLASK_ENV: "development"
-        run: python -m unittest discover -s tests -v
+
+  tests-postgres:
+    name: migrations and tests (postgres)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: devbrain
+          POSTGRES_PASSWORD: devbrain
+          POSTGRES_DB: devbrain
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U devbrain"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://devbrain:devbrain@localhost:5432/devbrain
+      PGPASSWORD: devbrain
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # The row level security migrations grant and deny against the
+      # Supabase roles, which a plain Postgres does not have.
+      - name: Create the roles the RLS policies reference
+        run: psql -h localhost -U devbrain -d devbrain -c "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN;"
+
+      - name: Migrations apply, revert, and reapply on an empty database
+        run: |
+          python -m flask --app run.py db upgrade
+          python -m flask --app run.py db downgrade base
+          python -m flask --app run.py db upgrade
+
+      - name: Catalog seed is idempotent
+        run: |
+          python -m flask --app run.py ensure-catalog
+          python -m flask --app run.py ensure-catalog
+
+      - name: Test suite against Postgres
+        run: python -m unittest discover -s tests

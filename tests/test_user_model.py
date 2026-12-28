@@ -1,4 +1,5 @@
 import re
+import unittest
 from unittest.mock import patch
 
 from sqlalchemy.exc import IntegrityError
@@ -50,6 +51,8 @@ class UserModelTest(DevBrainTestCase):
         db.session.rollback()
 
     def test_legacy_sqlite_users_table_gets_new_auth_columns(self):
+        if db.engine.dialect.name != "sqlite":
+            self.skipTest("legacy schema patching only runs on SQLite")
         db.drop_all()
         db.session.execute(db.text(
             "CREATE TABLE users ("
