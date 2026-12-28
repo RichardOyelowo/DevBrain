@@ -12,15 +12,13 @@
         <p class="db-page-subtitle">Topics first, optional language, difficulty, then length. Closest matches fill the session before the pool widens.</p>
     </div>
 
-    <div class="db-card db-mb-6"><div class="db-card__body">
+    <p class="db-text-sm db-mb-6">
         {% if quota.is_unlimited %}
-            <strong>Unlimited practice</strong>
-            <p class="db-text-sm db-mt-2">Start any number of quizzes from the published bank.</p>
+            <strong>Unlimited practice.</strong> Start any number of quizzes from the published bank.
         {% else %}
-            <strong>{{ quota.remaining }} of {{ quota.limit }} {{ quota.plan.title() }} weekly quizzes remaining</strong>
-            <p class="db-text-sm db-mt-2">Attempts stay on your dashboard, history, and reviews.</p>
+            <strong>{{ quota.remaining }} of {{ quota.limit }}</strong> {{ quota.plan.title() }} weekly quizzes remaining. Attempts stay on your dashboard, history, and reviews.
         {% endif %}
-    </div></div>
+    </p>
 
     <div class="setup-grid">
         <div class="setup-main db-stack db-stack--6">

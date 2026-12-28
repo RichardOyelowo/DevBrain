@@ -2,6 +2,27 @@
 
 This file records the notable changes in each existing release and the work prepared for the next release. Existing tag names and dates are kept as they appear in Git. The tags are not in semantic version order: `v0.1-public` was created after `v1.0.1`.
 
+## v2.1.0 - 2026-12-28
+
+### Changed
+
+- Frontend rebuilt on a paper and ink palette: Newsreader for headings, Schibsted Grotesk for text, JetBrains Mono for code. Light by default, dark through `prefers-color-scheme`. Every colour lives in `app/static/css/tokens/colors.css`.
+- Gradients, glows, blurred headers, drop shadows and hover lifts removed. Sections open with a rule instead of sitting in a card. Figures sit in ruled rows.
+- Home, About and Plans pages rewritten: a real sample question in the hero, a facts row, numbered steps, plans as rows, questions as a definition list. The invented dashboard preview and sample statistics are gone.
+- Dashboard figures row drops the Strongest and Weakest entries, which repeat the Next session list. Streak reads "1 day" when it is one.
+- Quiz setup quota reads as a sentence instead of a box. History grading scale reads as a sentence.
+- Logo images dropped from the header and sidebar in favour of the wordmark.
+
+### Added
+
+- Security headers on every response: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Strict-Transport-Security` on HTTPS requests.
+- 404 and 500 pages rendered from `error.html` inside the normal layout. The 500 handler rolls the session back first.
+- `tests/test_headers.py`.
+
+### Fixed
+
+- Elements with the `hidden` attribute, such as the quiz Next button before an answer, were shown because the button class set `display`. A base rule now honours `hidden`.
+
 ## v2.0.1 - 2026-12-28
 
 ### Changed

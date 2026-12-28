@@ -1,19 +1,16 @@
-.db-progress {
-  height: 4px;
-  border-radius: var(--db-radius-full);
+.db-progress,
+.progress-track {
+  height: 3px;
   background: var(--db-bg-emphasis);
   overflow: hidden;
 }
 
-.db-progress__bar {
+.db-progress__bar,
+.progress-track span {
+  display: block;
   height: 100%;
-  border-radius: var(--db-radius-full);
-  background: var(--db-accent);
+  background: var(--db-text-primary);
   transition: width var(--db-duration-slow) var(--db-ease-out);
-}
-
-.db-progress--lg {
-  height: 6px;
 }
 
 .db-progress--success .db-progress__bar {

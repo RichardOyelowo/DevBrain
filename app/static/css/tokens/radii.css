@@ -1,8 +1,8 @@
 :root {
-  --db-radius-xs: 4px;
-  --db-radius-sm: 6px;
-  --db-radius-md: 8px;
-  --db-radius-lg: 12px;
-  --db-radius-xl: 16px;
+  --db-radius-xs: 2px;
+  --db-radius-sm: 2px;
+  --db-radius-md: 3px;
+  --db-radius-lg: 4px;
+  --db-radius-xl: 4px;
   --db-radius-full: 9999px;
 }

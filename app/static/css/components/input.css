@@ -2,22 +2,19 @@
 .db-select,
 .db-textarea {
   width: 100%;
-  height: 36px;
+  min-height: 44px;
   padding: 0 var(--db-space-3);
   border: 1px solid var(--db-border-default);
   border-radius: var(--db-radius-sm);
-  background: var(--db-bg-subtle);
+  background: var(--db-bg-elevated);
   color: var(--db-text-primary);
   font-size: var(--db-text-base);
-  transition:
-    border-color var(--db-duration-fast) var(--db-ease-out),
-    box-shadow var(--db-duration-fast) var(--db-ease-out),
-    background var(--db-duration-fast) var(--db-ease-out);
+  transition: border-color var(--db-duration-fast) var(--db-ease-out);
 }
 
 .db-input::placeholder,
 .db-textarea::placeholder {
-  color: var(--db-text-tertiary);
+  color: var(--db-text-disabled);
 }
 
 .db-input:hover,
@@ -30,15 +27,18 @@
 .db-select:focus,
 .db-textarea:focus {
   border-color: var(--db-border-focus);
-  background: var(--db-bg-base);
   box-shadow: var(--db-shadow-focus);
 }
 
 .db-input:disabled,
 .db-select:disabled,
 .db-textarea:disabled {
-  opacity: 0.5;
+  opacity: 0.6;
   cursor: not-allowed;
+}
+
+.db-input[type="file"] {
+  padding-top: var(--db-space-2);
 }
 
 .db-field {
@@ -47,7 +47,8 @@
   gap: var(--db-space-2);
 }
 
-.db-field__label {
+.db-field__label,
+label.db-field {
   font-size: var(--db-text-sm);
   font-weight: var(--db-weight-medium);
   color: var(--db-text-primary);

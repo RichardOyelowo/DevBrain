@@ -10,17 +10,26 @@ Shared Jinja helpers live in `app/templates/components/macros.html`. Page templa
 
 ## CSS
 
-`app/static/css/main.css` is the stylesheet entry point. It imports design tokens, reset rules, base styles, layout, components, utilities, page styles, and compatibility rules from `legacy/shim.css`.
+`app/static/css/main.css` is the stylesheet entry point. It imports design tokens, base styles, layout, components, utilities, page styles, and compatibility rules from `legacy/shim.css`.
 
 Keep styles close to their purpose:
 
-- `tokens/`: colors, spacing, type, motion, and depth values
+- `tokens/`: colours, spacing, type, radii, motion and z-index. `colors.css` holds the light palette in `:root` and a dark block under `prefers-color-scheme: dark` that redefines the same names. No raw colour values belong anywhere else.
 - `layout/`: page shell, header, sidebar, footer, and grid
-- `components/`: buttons, cards, forms, tables, and feedback
-- `pages/`: marketing and signed-in app pages
-- `legacy/shim.css`: old class names that remain in templates
+- `components/`: buttons, inputs, panels, tables, badges, alerts, code blocks
+- `pages/`: `marketing.css` for the public pages, `app.css` for signed-in pages
+- `legacy/shim.css`: old class names that remain in `quiz.html`, which no route renders
 
 The older `base.css`, `layout.css`, `components.css`, and `pages.css` files are compatibility imports. New page styles belong under `pages/`.
+
+### Design rules
+
+- Paper background, ink text, navy for links and the primary action, one amber rule under a page title. Semantic colours for success, warning and danger only.
+- Newsreader for headings (`--db-font-display`), Schibsted Grotesk for text, JetBrains Mono for code and small counters.
+- A section opens with a rule (`.db-panel`), not a card. `.db-card` is a hairline box for small bounded things. Figures go in ruled rows (`.metric-grid`, `.facts`, `.score-panel`).
+- No gradients, glows, blur, drop shadows or hover lifts. Hover and selection change a border colour or a background tint.
+- Buttons and inputs are at least 44px tall. Corner radii are 2px to 4px.
+- Icons are limited to navigation and the menu button. Content does not get decorative icons.
 
 ## JavaScript
 

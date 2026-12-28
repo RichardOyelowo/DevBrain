@@ -10,24 +10,13 @@ body {
   font-family: var(--db-font-sans);
   font-size: var(--db-text-base);
   font-weight: var(--db-weight-normal);
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(68, 226, 205, 0.12), transparent 34rem),
-    radial-gradient(ellipse at 88% 4%, rgba(145, 121, 227, 0.12), transparent 30rem),
-    linear-gradient(180deg, #061421 0%, #091a2a 48%, #061421 100%);
+  background: var(--db-bg-base);
   line-height: var(--db-leading-normal);
+  -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.24;
-  background-image:
-    linear-gradient(rgba(177, 207, 226, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(177, 207, 226, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, black, transparent 74%);
+[hidden] {
+  display: none !important;
 }
 
 ::selection {
@@ -42,17 +31,18 @@ h4,
 h5,
 h6 {
   font-family: var(--db-font-display);
-  font-weight: var(--db-weight-semibold);
+  font-weight: var(--db-weight-medium);
   line-height: var(--db-leading-tight);
   letter-spacing: var(--db-tracking-tight);
   color: var(--db-text-primary);
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--db-text-3xl); }
 h2 { font-size: var(--db-text-2xl); }
-h3 { font-size: var(--db-text-xl); }
-h4 { font-size: var(--db-text-lg); }
-h5 { font-size: var(--db-text-md); }
+h3 { font-size: var(--db-text-lg); }
+h4 { font-size: var(--db-text-md); }
+h5 { font-size: var(--db-text-base); }
 h6 { font-size: var(--db-text-base); }
 
 p {
@@ -62,11 +52,14 @@ p {
 
 a.db-link {
   color: var(--db-accent);
-  transition: color var(--db-duration-fast) var(--db-ease-out);
+  text-decoration: underline;
+  text-decoration-color: var(--db-border-default);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--db-duration-fast) var(--db-ease-out);
 }
 
 a.db-link:hover {
-  color: var(--db-accent-hover);
+  text-decoration-color: currentColor;
 }
 
 strong {
@@ -82,4 +75,10 @@ hr {
   border: none;
   border-top: 1px solid var(--db-border-subtle);
   margin: var(--db-space-6) 0;
+}
+
+.num,
+td.num,
+th.num {
+  font-variant-numeric: tabular-nums;
 }

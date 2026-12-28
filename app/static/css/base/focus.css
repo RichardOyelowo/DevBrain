@@ -3,18 +3,8 @@
 }
 
 :focus-visible {
-  box-shadow: var(--db-shadow-focus);
-  border-radius: var(--db-radius-xs);
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[tabindex]:focus-visible {
-  outline: none;
-  box-shadow: var(--db-shadow-focus);
+  outline: 2px solid var(--db-border-focus);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,50 +1,106 @@
+/*
+ * Colour tokens. Light is the default. The dark block redefines the same
+ * names, so components never branch on the scheme.
+ * No raw colour values outside this file.
+ */
 :root {
-  /* ── Surfaces ── */
-  --db-bg-base: #061421;
-  --db-bg-subtle: #0a1c2d;
-  --db-bg-muted: #0f263a;
-  --db-bg-emphasis: #17334b;
-  --db-bg-elevated: #20415b;
-  --db-bg-overlay: rgba(0, 0, 0, 0.72);
+  color-scheme: light;
 
-  /* ── Borders ── */
-  --db-border-subtle: rgba(177, 207, 226, 0.09);
-  --db-border-default: rgba(177, 207, 226, 0.16);
-  --db-border-strong: rgba(177, 207, 226, 0.26);
-  --db-border-focus: rgba(68, 226, 205, 0.62);
+  /* Surfaces */
+  --db-bg-base: #f5f3ee;
+  --db-bg-subtle: #f5f3ee;
+  --db-bg-muted: #ebe8e0;
+  --db-bg-emphasis: #e1ddd3;
+  --db-bg-elevated: #ffffff;
+  --db-bg-overlay: rgba(23, 34, 44, 0.45);
 
-  /* ── Text ── */
-  --db-text-primary: #eff7ff;
-  --db-text-secondary: #b3c3d3;
-  --db-text-tertiary: #8298ac;
-  --db-text-disabled: #586f82;
-  --db-text-inverse: #061421;
+  /* Rules */
+  --db-border-subtle: #dbd7ce;
+  --db-border-default: #c9c4b8;
+  --db-border-strong: #17222c;
+  --db-border-focus: #2b4a8b;
 
-  /* ── Accent ── */
-  --db-accent: #44e2cd;
-  --db-accent-hover: #65f0dc;
-  --db-accent-active: #2dcbb7;
-  --db-accent-muted: rgba(68, 226, 205, 0.18);
-  --db-accent-subtle: rgba(68, 226, 205, 0.09);
-  --db-accent-text: #04221f;
+  /* Text */
+  --db-text-primary: #17222c;
+  --db-text-secondary: #3a4650;
+  --db-text-tertiary: #4b5763;
+  --db-text-disabled: #8a9299;
+  --db-text-inverse: #f5f3ee;
 
-  /* ── Semantic ── */
-  --db-success: #3dd68c;
-  --db-success-muted: rgba(61, 214, 140, 0.14);
-  --db-warning: #f5a623;
-  --db-warning-muted: rgba(245, 166, 35, 0.14);
-  --db-danger: #eb5757;
-  --db-danger-muted: rgba(235, 87, 87, 0.14);
-  --db-info: #4ea7fc;
-  --db-info-muted: rgba(78, 167, 252, 0.14);
+  /* Accent: navy for links and the primary action, amber for the one rule */
+  --db-accent: #2b4a8b;
+  --db-accent-hover: #1f3869;
+  --db-accent-active: #182c54;
+  --db-accent-muted: #e0e6f2;
+  --db-accent-subtle: #edf0f7;
+  --db-accent-text: #f5f3ee;
+  --db-amber: #d9a441;
 
-  /* ── Code ── */
-  --db-code-bg: #06111d;
-  --db-code-text: #d3eee9;
-  --db-code-accent: #72eedb;
+  /* Semantic */
+  --db-success: #1e6b46;
+  --db-success-muted: #e2efe7;
+  --db-warning: #8a5a00;
+  --db-warning-muted: #f6ecd6;
+  --db-danger: #b3261e;
+  --db-danger-muted: #f6e1df;
+  --db-info: #2b4a8b;
+  --db-info-muted: #e0e6f2;
 
-  /* ── Sidebar ── */
-  --db-sidebar-width: 256px;
-  --db-sidebar-bg: #081a2a;
-  --db-sidebar-border: rgba(177, 207, 226, 0.11);
+  /* Code: ink on paper reversed */
+  --db-code-bg: #17222c;
+  --db-code-text: #e9e6df;
+  --db-code-accent: #d9a441;
+
+  /* Sidebar */
+  --db-sidebar-width: 232px;
+  --db-sidebar-bg: #f5f3ee;
+  --db-sidebar-border: #dbd7ce;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --db-bg-base: #141a20;
+    --db-bg-subtle: #141a20;
+    --db-bg-muted: #1c242c;
+    --db-bg-emphasis: #273039;
+    --db-bg-elevated: #1c242c;
+    --db-bg-overlay: rgba(0, 0, 0, 0.6);
+
+    --db-border-subtle: #2b343d;
+    --db-border-default: #3a444e;
+    --db-border-strong: #e8e6df;
+    --db-border-focus: #8fb0ee;
+
+    --db-text-primary: #e8e6df;
+    --db-text-secondary: #c3c0b7;
+    --db-text-tertiary: #a4a39c;
+    --db-text-disabled: #6f7680;
+    --db-text-inverse: #141a20;
+
+    --db-accent: #8fb0ee;
+    --db-accent-hover: #a9c3f3;
+    --db-accent-active: #c3d6f7;
+    --db-accent-muted: #243246;
+    --db-accent-subtle: #1c2736;
+    --db-accent-text: #141a20;
+    --db-amber: #e2b45e;
+
+    --db-success: #6fcf97;
+    --db-success-muted: #1b2e24;
+    --db-warning: #e2b45e;
+    --db-warning-muted: #30281a;
+    --db-danger: #f08a84;
+    --db-danger-muted: #35201f;
+    --db-info: #8fb0ee;
+    --db-info-muted: #243246;
+
+    --db-code-bg: #0e1317;
+    --db-code-text: #e8e6df;
+    --db-code-accent: #e2b45e;
+
+    --db-sidebar-bg: #141a20;
+    --db-sidebar-border: #2b343d;
+  }
 }

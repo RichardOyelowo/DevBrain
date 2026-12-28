@@ -51,9 +51,7 @@
     {{ metric("Average", stats.average ~ "%") }}
     {{ metric("Best", (stats.best|default(0)) ~ "%") }}
     {{ metric("This week", stats.completed_this_week|default(0)) }}
-    {{ metric("Streak", (stats.streak|default(0)) ~ " days") }}
-    {{ metric("Strongest", stats.strongest) }}
-    {{ metric("Weakest", stats.weakest) }}
+    {{ metric("Streak", (stats.streak|default(0)) ~ (" day" if stats.streak|default(0) == 1 else " days")) }}
 </div>
 
 <div class="bento">

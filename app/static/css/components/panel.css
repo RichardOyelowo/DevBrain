@@ -1,37 +1,36 @@
+/* A panel is a page section opened by a rule, not a box. */
 .db-panel {
-  border: 1px solid var(--db-border-subtle);
-  border-radius: var(--db-radius-md);
-  background: linear-gradient(145deg, rgba(13, 34, 52, 0.94), rgba(8, 25, 40, 0.98));
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.13);
+  border-top: 1px solid var(--db-border-strong);
+  background: transparent;
 }
 
 .db-panel__header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--db-space-4);
-  padding: var(--db-space-4) var(--db-space-5);
-  border-bottom: 1px solid var(--db-border-subtle);
+  padding: var(--db-space-3) 0;
 }
 
 .db-panel__title {
-  font-size: var(--db-text-sm);
+  font-size: var(--db-text-xs);
   font-weight: var(--db-weight-medium);
-  color: var(--db-text-secondary);
+  color: var(--db-text-tertiary);
   letter-spacing: var(--db-tracking-wide);
   text-transform: uppercase;
 }
 
 .db-panel__body {
-  padding: var(--db-space-5);
+  padding: var(--db-space-2) 0 var(--db-space-4);
 }
 
 .db-panel--flush .db-panel__body {
   padding: 0;
 }
 
+/* Metric: label over a serif figure. Lives in a ruled row, see .metric-grid. */
 .db-metric {
-  padding: var(--db-space-4) var(--db-space-5);
+  padding: var(--db-space-3) 0;
 }
 
 .db-metric__label {
@@ -44,11 +43,14 @@
 
 .db-metric__value {
   margin-top: var(--db-space-2);
-  font-size: var(--db-text-2xl);
-  font-weight: var(--db-weight-semibold);
+  font-family: var(--db-font-display);
+  font-size: var(--db-text-xl);
+  font-weight: var(--db-weight-medium);
   color: var(--db-text-primary);
   letter-spacing: var(--db-tracking-tight);
-  line-height: 1;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .db-metric__delta {

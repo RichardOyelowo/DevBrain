@@ -4,28 +4,22 @@
   gap: var(--db-space-3);
   height: 40px;
   padding: 0 var(--db-space-3);
-  border-radius: var(--db-radius-sm);
+  border-left: 2px solid transparent;
   font-size: var(--db-text-sm);
-  font-weight: var(--db-weight-medium);
   color: var(--db-text-secondary);
   transition:
-    background var(--db-duration-fast) var(--db-ease-out),
-    color var(--db-duration-fast) var(--db-ease-out);
+    color var(--db-duration-fast) var(--db-ease-out),
+    border-color var(--db-duration-fast) var(--db-ease-out);
 }
 
 .db-nav-item:hover {
-  background: var(--db-bg-muted);
   color: var(--db-text-primary);
 }
 
 .db-nav-item.is-active {
-  border: 1px solid rgba(68, 226, 205, 0.18);
-  background: linear-gradient(90deg, rgba(68, 226, 205, 0.13), rgba(68, 226, 205, 0.04));
-  color: #a0f4e7;
-}
-
-.db-nav-item.is-active .db-icon {
-  color: var(--db-accent);
+  border-left-color: var(--db-amber);
+  color: var(--db-text-primary);
+  font-weight: var(--db-weight-medium);
 }
 
 .db-nav-item .db-icon {
@@ -33,9 +27,9 @@
   height: 16px;
   flex-shrink: 0;
   color: var(--db-text-tertiary);
-  transition: color var(--db-duration-fast) var(--db-ease-out);
 }
 
+.db-nav-item.is-active .db-icon,
 .db-nav-item:hover .db-icon {
-  color: var(--db-text-secondary);
+  color: var(--db-text-primary);
 }

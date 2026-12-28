@@ -30,7 +30,7 @@ I started DevBrain as a small quiz project. The first version depended on an out
 - Saved attempts, answer review, history, and progress stats
 - A question library with draft, published, and archived states
 - Admin tools for categories, languages, quiz presets, and JSON imports
-- A responsive interface built with Jinja, CSS, and a small JavaScript file
+- A server-rendered interface: Jinja templates, one stylesheet tree built from design tokens, a small JavaScript file, light and dark from the system setting
 - Free access for 5 quiz attempts per rolling 7 days
 - Pro access for 50 quiz attempts per rolling 7 days
 - Unlimited access with no weekly quiz cap
@@ -86,6 +86,10 @@ python -m unittest discover -s tests -v
 Locally the suite runs on an in-memory SQLite database. Set `DATABASE_URL` to a PostgreSQL URL to run the same suite against Postgres; the one SQLite-only test (legacy schema patching) skips itself.
 
 CI runs two jobs: the SQLite suite, and a Postgres 16 job that applies every migration to an empty database, reverts them, reapplies them, checks that the catalog seed is idempotent, and then runs the suite. The RLS migrations reference the Supabase roles `anon` and `authenticated`, so the job creates those roles first.
+
+## Frontend
+
+Templates live in `app/templates` and styles in `app/static/css`. `main.css` imports tokens, base rules, layout, components, utilities and page styles. Every colour is a custom property in `tokens/colors.css`, with a dark block that redefines the same names under `prefers-color-scheme: dark`, so components never branch on the scheme. Headings use Newsreader, text uses Schibsted Grotesk, code uses JetBrains Mono. Sections are separated by rules rather than boxed in cards. Interactive targets are at least 44px tall. See [docs/frontend-guide.md](docs/frontend-guide.md).
 
 ## Docs
 

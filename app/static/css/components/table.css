@@ -1,20 +1,19 @@
 .db-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--db-border-subtle);
-  border-radius: var(--db-radius-md);
 }
 
 .db-table {
   width: 100%;
   min-width: 560px;
+  border-collapse: collapse;
   font-size: var(--db-text-sm);
 }
 
 .db-table th {
-  padding: var(--db-space-3) var(--db-space-4);
+  padding: var(--db-space-2) var(--db-space-3) var(--db-space-2) 0;
+  border-top: 1px solid var(--db-border-strong);
   border-bottom: 1px solid var(--db-border-subtle);
-  background: var(--db-bg-muted);
   font-size: var(--db-text-xs);
   font-weight: var(--db-weight-medium);
   letter-spacing: var(--db-tracking-wide);
@@ -25,22 +24,21 @@
 }
 
 .db-table td {
-  padding: var(--db-space-3) var(--db-space-4);
+  padding: var(--db-space-3) var(--db-space-3) var(--db-space-3) 0;
   border-bottom: 1px solid var(--db-border-subtle);
   color: var(--db-text-secondary);
-  vertical-align: middle;
+  vertical-align: top;
 }
 
-.db-table tbody tr:last-child td {
-  border-bottom: none;
+.db-table th:last-child,
+.db-table td:last-child {
+  padding-right: 0;
 }
 
-.db-table tbody tr {
-  transition: background var(--db-duration-fast) var(--db-ease-out);
-}
-
-.db-table tbody tr:hover td {
-  background: var(--db-bg-muted);
+.db-table td.num,
+.db-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .db-table td strong {

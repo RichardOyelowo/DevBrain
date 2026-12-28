@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
 
     <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon/favicon-16x16.png') }}">
@@ -16,7 +16,8 @@
     <link rel="shortcut icon" href="{{ url_for('static', filename='favicon/favicon.ico') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='favicon/apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ url_for('static', filename='favicon/site.webmanifest') }}">
-    <meta name="theme-color" content="#061421">
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141a20" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-title" content="DevBrain">
 
     {% block head %}{% endblock %}
@@ -35,7 +36,6 @@
 
     <aside class="db-shell__sidebar db-sidebar" data-sidebar aria-label="App navigation">
         <a class="db-sidebar__brand" href="{{ url_for('main.dashboard') }}">
-            <img src="{{ url_for('static', filename='cropped_logo.svg') }}" alt="">
             <span>DevBrain</span>
         </a>
 
@@ -102,7 +102,6 @@
     <header class="db-header">
         <div class="db-header__inner">
             <a class="db-header__brand" href="{{ url_for('main.index') }}">
-                <img src="{{ url_for('static', filename='cropped_logo.svg') }}" alt="">
                 <span>DevBrain</span>
             </a>
 
@@ -145,7 +144,7 @@
 {% else %}
     <footer class="db-footer">
         <div class="db-footer__inner">
-            <p class="db-footer__text">Built with love for development by Richard Oyelowo</p>
+            <p class="db-footer__text">DevBrain by Richard Oyelowo. <a class="db-link" href="https://github.com/RichardOyelowo/Devbrain">Source on GitHub</a></p>
             <p class="db-footer__text">&copy; 2026</p>
         </div>
     </footer>

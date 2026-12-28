@@ -1,5 +1,5 @@
 {% extends "layout.html" %}
-{% from "components/macros.html" import btn %}
+{% from "components/macros.html" import btn, badge %}
 
 {% block title %}: Plans{% endblock %}
 
@@ -7,56 +7,74 @@
 {% set plan_cta_url = url_for('main.profile') if current_user else url_for('auth.register') %}
 {% set plan_cta_label = "View account" if current_user else "Create account" %}
 <div class="mkt-pricing-page">
-<section class="mkt-page-hero mkt-pricing-hero">
-    <div class="mkt-page-hero__copy">
-        <p class="db-eyebrow">Plans for a real practice habit</p>
-        <h1>Start free.<br><span>Grow when you’re ready.</span></h1>
-        <p>Every account gets the full quiz, review, history, and dashboard loop. Paid plans are planned, but checkout is not live yet.</p>
-    </div>
-    <aside class="mkt-pricing-note"><span class="mkt-about-callout__icon"><i data-lucide="shield-check"></i></span><p class="db-eyebrow">Available now</p><strong>5 quizzes every 7 days</strong><p>No card required. Your attempts and reviews stay on your account.</p></aside>
-</section>
+    <section class="hero">
+        <div class="hero__copy">
+            <p class="db-eyebrow">Plans</p>
+            <h1>Start free. Grow when you are ready.</h1>
+            <p class="lede">Every account gets the full quiz, review, history and dashboard loop. Paid plans raise the weekly limit. Checkout is not live yet, so the free plan is the only one you can use today.</p>
+        </div>
+        <aside>
+            <dl class="spec">
+                <dt>Available now</dt><dd>Free: 5 quiz starts per rolling 7 days</dd>
+                <dt>Card</dt><dd>Not required</dd>
+                <dt>Your data</dt><dd>Attempts and reviews stay on your account</dd>
+            </dl>
+        </aside>
+    </section>
 
-<div class="pricing-grid mkt-pricing-grid">
-    <article class="pricing-card mkt-plan-card--current">
-        <div class="mkt-plan-card__label"><p class="db-eyebrow">Free</p><span class="db-badge db-badge--success">Available now</span></div>
-        <h2>$0</h2>
-        <p>For learners who want the full product loop before committing.</p>
-        <ul>
-            <li>5 quizzes per rolling week</li>
-            <li>Dashboard, history, and saved reviews</li>
-            <li>Access to published starter categories</li>
-        </ul>
-        {{ btn(plan_cta_label, href=plan_cta_url) }}
-    </article>
-    <article class="pricing-card">
-        <div class="mkt-plan-card__label"><p class="db-eyebrow">Pro</p><span class="db-badge db-badge--warning">Planned</span></div>
-        <h2>$4.99 <small>/ month</small></h2>
-        <p>More room for a steady weekly practice routine.</p>
-        <ul>
-            <li>50 quiz attempts per rolling week</li>
-            <li>All free features</li>
-        </ul>
-        {{ btn(plan_cta_label, href=plan_cta_url, variant="secondary") }}
-    </article>
-    <article class="pricing-card is-featured">
-        <div class="mkt-plan-card__label"><p class="db-eyebrow">Unlimited</p><span class="db-badge db-badge--violet">Planned</span></div>
-        <h2>$9.99 <small>/ month</small></h2>
-        <p>For interview prep and developers who want open-ended practice.</p>
-        <ul>
-            <li>Unlimited quiz attempts</li>
-            <li>All free features</li>
-        </ul>
-        {{ btn(plan_cta_label, href=plan_cta_url, variant="secondary") }}
-    </article>
-</div>
-
-<section class="mkt-section mkt-faq-section">
-    <div class="mkt-section__intro"><p class="db-eyebrow">Plans, clearly</p><h2>Questions about access?</h2><p>The free plan works today. Billing will come later.</p></div>
-    <div class="mkt-faq-grid">
-        <article class="db-card"><div class="db-card__body"><h3>What does Free include?</h3><p class="db-mt-2">The same quiz, review, and dashboard flow as paid plans, limited to 5 starts per rolling week.</p></div></article>
-        <article class="db-card"><div class="db-card__body"><h3>Can I pay today?</h3><p class="db-mt-2">Not yet. Checkout is not connected. You can use the free plan while paid plans are being prepared.</p></div></article>
-        <article class="db-card"><div class="db-card__body"><h3>Do unused quizzes roll over?</h3><p class="db-mt-2">No. The limit uses a rolling 7-day window, not a lifetime bank of unused attempts.</p></div></article>
+    <div class="plans">
+        <article class="plan">
+            <div class="plan__name">
+                <h2>Free</h2>
+                {{ badge("Available now", "success") }}
+            </div>
+            <p class="plan__price">$0</p>
+            <ul class="plan__features">
+                <li>5 quiz attempts per rolling week</li>
+                <li>Dashboard, history and saved reviews</li>
+                <li>Every published category and language filter</li>
+            </ul>
+            {{ btn(plan_cta_label, href=plan_cta_url) }}
+        </article>
+        <article class="plan">
+            <div class="plan__name">
+                <h2>Pro</h2>
+                {{ badge("Planned", "warning") }}
+            </div>
+            <p class="plan__price">$4.99<small>a month</small></p>
+            <ul class="plan__features">
+                <li>50 quiz attempts per rolling week</li>
+                <li>Everything in Free</li>
+            </ul>
+            {{ btn(plan_cta_label, href=plan_cta_url, variant="secondary") }}
+        </article>
+        <article class="plan">
+            <div class="plan__name">
+                <h2>Unlimited</h2>
+                {{ badge("Planned", "warning") }}
+            </div>
+            <p class="plan__price">$9.99<small>a month</small></p>
+            <ul class="plan__features">
+                <li>No weekly limit</li>
+                <li>Everything in Free</li>
+            </ul>
+            {{ btn(plan_cta_label, href=plan_cta_url, variant="secondary") }}
+        </article>
     </div>
-</section>
+
+    <section class="section">
+        <div class="section__intro">
+            <p class="db-eyebrow">Questions</p>
+            <h2>About access</h2>
+        </div>
+        <dl class="faq">
+            <dt>What does Free include?</dt>
+            <dd>The same quiz, review and dashboard flow as the paid plans, limited to 5 starts per rolling 7-day window.</dd>
+            <dt>Can I pay today?</dt>
+            <dd>No. Checkout is not connected. Use the free plan while the paid plans are prepared.</dd>
+            <dt>Do unused quizzes roll over?</dt>
+            <dd>No. The limit counts starts in the last 7 days, not a lifetime bank of unused attempts.</dd>
+        </dl>
+    </section>
 </div>
 {% endblock %}

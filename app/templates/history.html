@@ -10,12 +10,7 @@
     <p class="db-page-subtitle">Filter completed attempts and reopen reviews.</p>
 </div>
 
-<div class="db-card db-mb-4">
-    <div class="db-card__body">
-        <h2 class="db-text-sm db-text-tertiary">Grading scale</h2>
-        <p class="db-text-sm db-mt-2">Mastery 90+ · Competent 75–89 · Average 60–74 · Fair 40–59 · Needs work 0–39</p>
-    </div>
-</div>
+<p class="db-text-sm db-text-tertiary db-mb-4">Grades: Mastery 90 and above, Competent 75 to 89, Average 60 to 74, Fair 40 to 59, Needs work below 40.</p>
 
 <form class="filter-bar" method="get">
     <select name="topic" class="db-select">
@@ -41,8 +36,8 @@
                     <th>Date</th>
                     <th>Topic</th>
                     <th>Difficulty</th>
-                    <th>Questions</th>
-                    <th>Score</th>
+                    <th class="num">Questions</th>
+                    <th class="num">Score</th>
                     <th>Grade</th>
                     <th></th>
                 </tr>
@@ -53,8 +48,8 @@
                         <td data-label="Date">{{ attempt.completed_at.strftime("%Y-%m-%d") if attempt.completed_at else "" }}</td>
                         <td data-label="Topic"><strong>{{ attempt.topic_label }}</strong></td>
                         <td data-label="Difficulty">{{ attempt.difficulty.title() }}</td>
-                        <td data-label="Questions">{{ attempt.question_count }}</td>
-                        <td data-label="Score">{{ attempt.score }}</td>
+                        <td class="num" data-label="Questions">{{ attempt.question_count }}</td>
+                        <td class="num" data-label="Score">{{ attempt.score }}</td>
                         <td data-label="Grade">{{ attempt.grade }}</td>
                         <td data-label="Action"><a class="db-link" href="{{ url_for('main.quiz_review', attempt_id=attempt.id) }}">Review</a></td>
                     </tr>

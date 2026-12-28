@@ -1,5 +1,5 @@
 from flask_session import Session
-from flask import Flask
+from flask import Flask, render_template, request
 from .config import Config
 from .extensions import db as sa_db, mail, csrf, migrate, redis_client
 from .db import close_db, ensure_database_ready, ensure_starter_catalog
@@ -35,6 +35,37 @@ def create_app():
 
     # helps with concurrency
     app.teardown_appcontext(close_db)
+
+    @app.after_request
+    def security_headers(response):
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        if request.is_secure or request.headers.get("X-Forwarded-Proto") == "https":
+            response.headers.setdefault(
+                "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+            )
+        return response
+
+    @app.errorhandler(404)
+    def not_found(_error):
+        return render_template(
+            "error.html",
+            code=404,
+            title="No page at that address",
+            message="The link may be old, or the attempt it pointed at may belong to another account.",
+        ), 404
+
+    @app.errorhandler(500)
+    def server_error(_error):
+        sa_db.session.rollback()
+        return render_template(
+            "error.html",
+            code=500,
+            title="Something went wrong on our side",
+            message="The request was not completed. Try again in a moment.",
+        ), 500
 
     @app.cli.command("init-db")
     def init_db_command():

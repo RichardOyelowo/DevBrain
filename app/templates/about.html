@@ -5,34 +5,70 @@
 
 {% block body %}
 <div class="mkt-about-page">
-    <section class="mkt-page-hero">
-        <div class="mkt-page-hero__copy">
+    <section class="hero">
+        <div class="hero__copy">
             <p class="db-eyebrow">Why DevBrain exists</p>
-            <h1>Learning should leave you with <span>proof.</span></h1>
-            <p>Watching a tutorial can feel like progress. A short quiz shows what you can still recall when the notes are closed. DevBrain saves that result and helps you choose what to practice next.</p>
-            <div class="mkt-hero__actions">{{ btn("Try a free session", href=url_for('auth.register'), icon_name="arrow-right") }} {{ btn("Explore the product", href=url_for('main.index'), variant="secondary") }}</div>
+            <h1>Learning should leave a record.</h1>
+            <p class="lede">Watching a tutorial feels like progress. A short quiz shows what you can still recall with the notes closed. DevBrain keeps that result and uses it to choose what you practise next.</p>
+            <div class="hero__actions">
+                {{ btn("Try a free session", href=url_for('auth.register')) }}
+                <a class="db-link" href="{{ url_for('main.index') }}">See the product</a>
+            </div>
         </div>
-        <aside class="mkt-about-callout">
-            <span class="mkt-about-callout__icon"><i data-lucide="brain-circuit"></i></span>
-            <p class="db-eyebrow">The learning loop</p>
-            <ol><li><b>01</b><span>Choose what to practice</span></li><li><b>02</b><span>Answer from memory</span></li><li><b>03</b><span>Review the reason</span></li><li><b>04</b><span>Return to the weak spot</span></li></ol>
+        <aside>
+            <p class="db-eyebrow">The loop</p>
+            <ol class="steps steps--column">
+                <li>Choose what to practise</li>
+                <li>Answer from memory</li>
+                <li>Read why the answer is right</li>
+                <li>Return to the weak spot</li>
+            </ol>
         </aside>
     </section>
 
-    <section class="mkt-section">
-        <div class="mkt-section__intro"><p class="db-eyebrow">Built around the answer</p><h2>A useful quiz gives you more than a score.</h2><p>DevBrain keeps each attempt connected to the question, your answer, the correct answer, and the explanation. You can reopen it later from history or review.</p></div>
-        <div class="mkt-steps">
-            <article class="mkt-step"><span class="mkt-step__number">01</span><span class="mkt-step__icon"><i data-lucide="list-checks"></i></span><h3>Practice on purpose</h3><p>Pick categories and difficulty. Use a fast start or build a session around a specific goal.</p></article>
-            <article class="mkt-step mkt-step--featured"><span class="mkt-step__number">02</span><span class="mkt-step__icon"><i data-lucide="message-square-text"></i></span><h3>Review with context</h3><p>See what you picked, what was correct, and why. The explanation stays with the attempt.</p></article>
-            <article class="mkt-step"><span class="mkt-step__number">03</span><span class="mkt-step__icon"><i data-lucide="chart-no-axes-combined"></i></span><h3>Follow the signal</h3><p>Your dashboard shows recent performance and the topic that needs more attention.</p></article>
+    <section class="section">
+        <div class="section__intro">
+            <p class="db-eyebrow">Built around the answer</p>
+            <h2>A useful quiz gives you more than a score.</h2>
+        </div>
+        <ol class="steps">
+            <li>
+                <h3>Practise on purpose</h3>
+                <p>Pick categories and difficulty, or start from one of the four presets. A session is between one and twenty-five questions.</p>
+            </li>
+            <li>
+                <h3>Review with context</h3>
+                <p>Each attempt stores the question, your answer, the correct answer and the explanation. Open it again from history whenever you like.</p>
+            </li>
+            <li>
+                <h3>Follow the signal</h3>
+                <p>The dashboard shows recent attempts, the average per topic and the topic that needs attention next.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="section">
+        <div class="section__intro">
+            <p class="db-eyebrow">The question bank</p>
+            <h2>Categories measure the skill. Languages shape the code.</h2>
+        </div>
+        <div class="section__body">
+            <p>Data Structures, Web APIs, Databases, Security, Testing and the other categories describe what a question checks. An optional language filter adds Python, JavaScript, SQL or another syntax to the code-reading prompts.</p>
+            <p>Keeping the two separate means the bank stays useful for concept checks and for practical code review without mixing two kinds of filter.</p>
+            <dl class="facts">
+                <div><dt>Categories</dt><dd>20</dd></div>
+                <div><dt>Language filters</dt><dd>15</dd></div>
+                <div><dt>Free starts</dt><dd>5<small>per rolling 7 days</small></dd></div>
+            </dl>
         </div>
     </section>
 
-    <section class="mkt-about-split">
-        <div><p class="db-eyebrow">A question bank we own</p><h2>Categories measure the skill. Languages shape the code.</h2><p>Data Structures, Web APIs, Databases, Security, Testing, and other categories describe what a question checks. An optional language filter adds Python, JavaScript, SQL, or another syntax to code-reading prompts.</p><p>That keeps the question bank useful for concept checks and practical code review without mixing two different kinds of filters.</p></div>
-        <div class="mkt-about-facts"><article><strong>20</strong><span>Practice categories</span></article><article><strong>15</strong><span>Language filters</span></article><article><strong>5</strong><span>Free attempts per rolling week</span></article></div>
+    <section class="cta">
+        <div>
+            <p class="db-eyebrow">Start with what you know</p>
+            <h2>Take a short session and see what sticks.</h2>
+        </div>
+        {{ btn("Create a free account", href=url_for('auth.register')) }}
     </section>
-
-    <section class="mkt-cta"><div><p class="db-eyebrow">Start with what you know</p><h2>Take a short session. See what sticks.</h2><p>Your dashboard, attempt history, and reviews are part of the free account.</p></div>{{ btn("Create a free account", href=url_for('auth.register'), icon_name="arrow-right", size="lg") }}</section>
 </div>
 {% endblock %}
