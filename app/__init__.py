@@ -6,6 +6,7 @@ from .db import close_db, ensure_database_ready, ensure_starter_catalog
 from .routes import main
 from .auth import auth
 from .admin import admin
+from . import assets
 import os
 
 if os.environ.get("FLASK_ENV") == "development":
@@ -24,6 +25,7 @@ def create_app():
     app.register_blueprint(main)
     app.register_blueprint(auth)
     app.register_blueprint(admin)
+    assets.register(app)
 
     @app.context_processor
     def inject_current_user():

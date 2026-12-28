@@ -2,6 +2,12 @@
 
 This file records the notable changes in each existing release and the work prepared for the next release. Existing tag names and dates are kept as they appear in Git. The tags are not in semantic version order: `v0.1-public` was created after `v1.0.1`.
 
+## v2.1.1 - 2026-12-28
+
+### Fixed
+
+- After the 2.1.0 deploy, browsers and the CDN kept the old imported stylesheets for up to four hours (`max-age=14400`) while serving the new templates, so pages rendered as new HTML with the old styles. The app now inlines `main.css` and its imports at startup and serves one file at `/assets/<content hash>/app.css`, cached for a year. Any CSS change changes the URL.
+
 ## v2.1.0 - 2026-12-28
 
 ### Changed
