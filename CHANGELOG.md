@@ -2,9 +2,15 @@
 
 This file records the notable changes in each existing release and the work prepared for the next release. Existing tag names and dates are kept as they appear in Git. The tags are not in semantic version order: `v0.1-public` was created after `v1.0.1`.
 
-## v2.0.0 - 2026-10-18
+## v2.0.1 - 2026-12-28
 
-Prepared for the next major release. This section is not tagged or released yet.
+### Changed
+
+- CI runs a second job against Postgres 16: it creates the Supabase roles the RLS policies reference, applies, reverts, and reapplies every migration on an empty database, checks that the catalog seed is idempotent, and runs the suite. The SQLite job stays for speed.
+- The one SQLite-only test (legacy schema patching) skips itself on other databases.
+- README: CI badge and a description of the two test jobs.
+
+## v2.0.0 - 2026-10-18
 
 ### Added
 
