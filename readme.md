@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.x-lightgrey.svg)](https://flask.palletsprojects.com/)
-[![Status](https://img.shields.io/badge/Status-Active-success.svg)](https://github.com/RichardOyelowo/DevBrain)
+[![CI](https://github.com/RichardOyelowo/DevBrain/actions/workflows/ci.yml/badge.svg)](https://github.com/RichardOyelowo/DevBrain/actions/workflows/ci.yml)
 
 </div>
 
@@ -83,7 +83,9 @@ Do not commit real secrets. See [operations and plans](docs/operations-and-plans
 python -m unittest discover -s tests -v
 ```
 
-The test suite uses an in-memory SQLite database, matching the repository's CI workflow.
+Locally the suite runs on an in-memory SQLite database. Set `DATABASE_URL` to a PostgreSQL URL to run the same suite against Postgres; the one SQLite-only test (legacy schema patching) skips itself.
+
+CI runs two jobs: the SQLite suite, and a Postgres 16 job that applies every migration to an empty database, reverts them, reapplies them, checks that the catalog seed is idempotent, and then runs the suite. The RLS migrations reference the Supabase roles `anon` and `authenticated`, so the job creates those roles first.
 
 ## Docs
 
@@ -97,7 +99,7 @@ The test suite uses an in-memory SQLite database, matching the repository's CI w
 - Checkout and subscription management are not connected.
 - Auth rate limits are kept in each Gunicorn worker's memory. Multiple workers do not share counters.
 - The app has no separate frontend build step.
-- Production uses PostgreSQL. SQLite is for local development and the current test suite.
+- Production uses PostgreSQL on Supabase. SQLite is for local development.
 
 ## License
 
